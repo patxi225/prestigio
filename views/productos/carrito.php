@@ -63,16 +63,15 @@
                         <input type="hidden" name="id" value="<?php echo $producto->id; ?>">
 
                         <?php foreach ($producto->ingredientes as $idIngrediente) { ?>
-
                             <input type="hidden" name="ingredientes[]" value="<?php echo $idIngrediente; ?>">
 
                         <?php } ?>
 
-                        <button type="submit" name="accion" value="">−</button>
+                        <button type="submit" name="accion" value="menos">−</button>
 
                         <span><?php echo $producto->cantidad; ?></span>
 
-                        <button type="submit" name="accion" value="">+</button>
+                        <button type="submit" name="accion" value="mas">+</button>
 
                     </form>
 
@@ -119,7 +118,11 @@
 
     <h2>Total: <?php echo number_format($total, 2, ',', '.'); ?> €</h2>
 
-    <button type="button" class="finalizar-carrito">FINALIZAR COMPRA</button>
+    <form action="index.php?controller=producto&action=finalizarCompra" method="POST">
+        <button type="submit" class="finalizar-carrito">
+            FINALIZAR COMPRA
+        </button>
+    </form>
 
     <a href="index.php?controller=producto&action=index" class="seguir-comprando">
     Seguir explorando la carta

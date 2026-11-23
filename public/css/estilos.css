@@ -4,16 +4,15 @@
     font-family: 'Lambotype';
     src: url('/prestigio/fonts/Lambotype-Variable.woff') format('woff');
 }
-
 body {
     font-family: 'Lambotype', sans-serif;
     margin: 0;
     line-height: 1.5;
 }
-
 h1 {
     font-weight: 500;
 }
+
 
 main {
         padding-top: 90px;
@@ -43,7 +42,7 @@ main {
 }
 
 .header-menu {
-    color: white;
+        color: white;
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -67,25 +66,70 @@ main {
     height: auto;
 }
 
-.header-carrito {
+/* HEADER */
 
 
-    display: flex;
-    justify-content: flex-end;
+.header {
+
+  background-color: #202020;
+  height: 95px;
+  display: flex;
+  align-items: center;
+  padding: 0 4%;
+    position: fixed;
+ width: 100%;
+
 }
 
-.header-carrito a {
+.header-contenido {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    width: 100%;
+}
 
+.header-menu {
     color: white;
-    font-size: 23px;
     text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.header-logo {
+    display: flex;
+    justify-content: center;
+}
+
+.header-logo img {
+    width: 135px;
+    height: auto;
+}
+
+
+.header-iconos {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-carrito img,.header-registro img {
+    display: block;
+    width: 25px;
+    height: 25px;
+
+    object-fit: contain;
 }
 
 
 
 /* HEDER DE LA CARTA */
 
-.encabezado-carta {
+.encabezado-carta 
+
+{
     height: 400px;
     background-image: url('/prestigio/img/fondo-menu.png');
     background-position: center;
@@ -311,5 +355,82 @@ main {
 }
 
 .menu-categorias a:hover {
+    color: #917300;
+}
+
+/* REGISTRO */
+
+.formulario-usuario {
+    width: 90%;
+    max-width: 450px;
+    margin: 50px auto;
+
+
+    padding: 35px;
+    box-sizing: border-box;
+    border: 1px solid grey;
+}
+
+.formulario-usuario h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #202020;
+}
+
+.formulario-usuario label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.formulario-usuario input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid grey;
+    font-family: 'Lambotype';
+    font-size: 16px;
+}
+
+
+
+.formulario-usuario button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background-color: #202020;
+    color: white;
+    border: none;
+    font-family: 'Lambotype';
+    font-size: 17px;
+}
+
+.enlace-usuario {
+    text-align: center;
+    margin-top: 20px;
+margin-bottom: 20px;
+}
+/* PERFIL DE USUARIO */
+
+
+.perfil-usuario {
+    width: 90%;
+    max-width: 500px;
+    margin: 40px auto;
+
+    padding: 25px;
+    border: 1px solid grey;
+}
+
+.perfil-usuario p {
+    padding: 12px 0;
+
+    border-bottom: 1px solid grey;
+    font-size: 18px;
+}
+
+.perfil-usuario strong {
     color: #917300;
 }

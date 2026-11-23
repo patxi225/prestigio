@@ -3,6 +3,7 @@
 
 include_once __DIR__ . "/../models/ProductoDAO.php";
 include_once __DIR__ . "/../models/Producto.php";
+include_once __DIR__ . "/../models/PedidoDAO.php";
 
 class ProductoController
 {
@@ -57,6 +58,23 @@ public function index()
     include_once __DIR__ . "/../views/main.php";
 }
 
+public function api()
+{
+    $metodo = $_SERVER["REQUEST_METHOD"];
+    if($metodo == "GET") {
+        $productos = ProductoDAO::getAllJson();
+        echo json_encode($productos);
+    } else if($metodo == "POST") {
+        $datos = json_decode(file_get_contents("php://input"), true);
+        // http_response_code(500);
+        ProductoDAO::destroy($datos);
+        echo json_encode("el numero recibido es: " . $datos);
+        
+    }
+
+
+    echo json_encode("hola");
+}
     public function addToCart()
     {
         $this->normalizarCarrito();
@@ -145,19 +163,19 @@ public function verCarrito()
 public function actualizarCantidad()
 {
     $this->normalizarCarrito();
-
     $id = $_POST["id"];
     $accion = $_POST["accion"];
 
-    $ingredientes = $_POST["ingredientes"] ?? [];
 
+
+    $ingredientes = $_POST["ingredientes"] ?? [];
     $clave = $id . "_" . implode("-", $ingredientes);
 
     if (isset($_SESSION["carrito"][$clave])) {
 
-        if ($accion == "aumentar") {
+        if ($accion == "mas") {
             $_SESSION["carrito"][$clave]["cantidad"]++;
-        } else if ($accion == "disminuir") {
+        } else if ($accion == "menos") {
 
             if ($_SESSION["carrito"][$clave]["cantidad"] > 1) {
                 $_SESSION["carrito"][$clave]["cantidad"]--;
@@ -211,4 +229,44 @@ public function actualizarCantidad()
 
         }
     }
+
+    
+public function finalizarCompra()
+{
+    if (!isset($_SESSION["usuario"])) {
+        header("Location: index.php?controller=usuario&action=login");
+        exit;
+    }
+
+    $this->normalizarCarrito();
+
+    if (empty($_SESSION["carrito"])) {
+        header("Location: index.php?controller=producto&action=verCarrito");
+        exit;
+    }
+
+    $usuarioId = $_SESSION["usuario"]->id;
+
+    $pedidoId = PedidoDAO::crearPedido($usuarioId, $_SESSION["carrito"]);
+
+    if ($pedidoId) {
+        $_SESSION["ultimoPedido"] = $pedidoId;
+        $_SESSION["carrito"] = [];
+
+        header("Location: index.php?controller=producto&action=pedidoConfirmado");
+        exit;
+    } else {
+        echo "No se ha podido realizar el pedido.";
+    }
+}
+
+public function pedidoConfirmado()
+{
+    $pedidoId = $_SESSION["ultimoPedido"];
+
+    $view = __DIR__ . "/../views/productos/pedidoConfirmado.php";
+
+    include __DIR__ . "/../views/main.php";
+}
+
 }

@@ -7,8 +7,13 @@ require_once __DIR__ . "/../config/parameters.php";
 
 function showError($code, $message)
 {
+    $errorCode = $code;
+    $errorMessage = $message;
+
     $view = __DIR__ . "/../views/error.php";
     include __DIR__ . "/../views/main.php";
+
+    exit;
 }
 
 if (!isset($_GET["controller"])) {
@@ -18,7 +23,10 @@ if (!isset($_GET["controller"])) {
 }
 
 $controllerName = ucfirst($controller) . "Controller";
+
 $controllerFile = __DIR__ . "/../controllers/" . $controllerName . ".php";
+
+
 
 if (file_exists($controllerFile)) {
 
@@ -26,7 +34,7 @@ if (file_exists($controllerFile)) {
 
     if (class_exists($controllerName)) {
 
-        $controllerObject = new $controllerName();
+        $controller = new $controllerName();
 
         if (!isset($_GET["action"])) {
             $action = default_action;
@@ -34,9 +42,7 @@ if (file_exists($controllerFile)) {
             $action = $_GET["action"];
         }
 
-        if (is_callable(array($controllerObject, $action))) {
-            $controllerObject->$action();
-        } else {
+        if (!is_callable(array($controller, $action))) {
             showError(404, "La acción no existe");
         }
 
@@ -47,3 +53,10 @@ if (file_exists($controllerFile)) {
 } else {
     showError(404, "El archivo del controlador no existe");
 }
+
+if ($action == "api") {
+    header('Access-Control-Allow-Origin: *');
+    header('Content-Type: application/json; charset=utf-8');
+}
+
+$controller->$action();

@@ -9,7 +9,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/estilos.css?v9">
+    <link rel="stylesheet" href="css/estilos.css?v11">
 
     <link rel="stylesheet" href="css/home.css">
 
@@ -26,27 +26,46 @@
 
 
 
-        <div class="header-contenido">
+<div class="header-contenido">
 
+    <a href="index.php?controller=producto&action=index" class="header-menu">
+        <span class="icono-menu">☰</span>
+        <span>MENÚ</span>
+    </a>
 
-            <a href="index.php?controller=producto&action=index" class="header-menu">
-                <span class="icono-menu">☰</span>
-                <span>MENÚ</span>
+    <div class="header-logo">
+        <a href="index.php?controller=producto&action=home">
+            <img src="img/logo-prestigio.png" alt="PRESTIGIO">
+        </a>
+    </div>
+
+    <div class="header-iconos">
+
+        <div class="header-carrito">
+            <a href="index.php?controller=producto&action=verCarrito">
+                <img src="img/carrito.svg" alt="Carrito">
             </a>
-            <div class="header-logo">
-                <a href="inicio.html">
-                    <img src="img/logo-prestigio.png" alt="PRESTIGIO">
-                </a>
-            </div>
-            <div class="header-carrito">
-                <a href="index.php?controller=producto&action=verCarrito">
-                    <img src="img/carrito.svg" alt="Carrito">
-                </a>
-            </div>
-
-
-
         </div>
+
+        <div class="header-registro">
+        <?php if (isset($_SESSION["usuario"])) { ?>
+
+            <a href="index.php?controller=usuario&action=perfil">
+                <img src="img/registro.svg" alt="">
+            </a>
+
+        <?php } else { ?>
+
+            <a href="index.php?controller=usuario&action=login">
+                <img src="img/registro.svg" alt="">
+            </a>
+
+        <?php } ?>
+        </div>
+
+    </div>
+
+</div>
 
     </header>
 
