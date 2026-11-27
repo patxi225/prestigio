@@ -96,7 +96,10 @@ main {
     gap: 10px;
     font-weight: bold;
 }
-
+.header-menu img {
+    width: 20px;
+    height: 20px;
+}
 .header-logo {
     display: flex;
     justify-content: center;
@@ -106,6 +109,7 @@ main {
     width: 135px;
     height: auto;
 }
+
 
 
 .header-iconos {
@@ -131,7 +135,7 @@ main {
 
 {
     height: 400px;
-    background-image: url('/prestigio/img/fondo-menu.png');
+    background-image: url('/prestigio/img/fondo-menu.webp');
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -434,3 +438,411 @@ margin-bottom: 20px;
 .perfil-usuario strong {
     color: #917300;
 }
+
+/* HOME */
+
+.portada-home {
+    height: 550px;
+    background-image: url('/prestigio/img/fondohome.webp');
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    font-family: 'Lambotype', sans-serif;
+}
+
+.texto-portada {
+    position: absolute;
+    top: 20%;
+    left: 8%;
+    color: white;
+}
+
+.texto-portada h3 {
+    font-size: 36px;
+    font-variation-settings: "wdth" 66;
+}
+
+.texto-portada h1 {
+    font-size: 90px;
+    font-variation-settings: "wdth" 4, "wght" 787;
+}
+
+.texto-portada a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background-color: white;
+    color: black;
+    text-decoration: none;
+    font-size: 14px;
+    font-variation-settings: "wdth" 34, "wght" 608;
+}
+
+.texto-portada img {
+    width: 18px;
+}
+
+.seleccion-chef {
+    padding: 50px 6%;
+}
+
+.texto-chef {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.texto-chef h2 {
+    font-size: 32px;
+    margin: 0;
+    font-variation-settings: "wdth" 66;
+}
+
+.texto-chef h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 12px;
+    margin: 0;
+    padding-bottom: 20px;
+    border-bottom: 2px solid black;
+}
+
+.texto-chef h3 img {
+    width: 18px;
+}
+
+
+
+/* CARRITO */
+
+.pagina-carrito {
+    background-color: black;
+    color: white;
+}
+
+.pagina-carrito h1 {
+    color: #FFFFFF;
+    font-size: 110px;
+    margin-bottom: 12px;
+    font-variation-settings: "wdth" 4, "wght" 787;
+    font-weight: bold;
+    border-bottom: 1px solid #999;
+    width: 85%;
+    margin: 0 auto;
+}
+
+.pagina-carrito .productos {
+    width: 90%;
+}
+
+.pagina-carrito .producto {
+    padding: 25px 0;
+    border-bottom: 1px solid #555;
+    align-items: center;
+    width: 100%;
+    font-variation-settings: "wdth" 30, "wght" 542;
+}
+
+.pagina-carrito .producto img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    padding-left: 0;
+}
+
+.pagina-carrito .producto h2 {
+    font-size: 38px;
+    font-variation-settings: "wdth" 30, "wght" 542;
+    text-transform: none;
+}
+
+.pagina-carrito .producto p {
+    color: #999;
+    font-size: 20px;
+}
+
+
+
+.pagina-carrito .producto .col-1 p {
+    color: #FFC000;
+    font-size: 28px;
+    font-variation-settings: "wdth" 30, "wght" 542;
+}
+
+.pagina-carrito .botones-producto {
+    display: flex;
+    gap: 10px;
+}
+
+.pagina-carrito .botondecarrito {
+    padding: 8px;
+    border: 1px solid #999;
+    background-color: black;
+    color: white;
+    font-family: 'Lambotype';
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.precio-grande {
+    width: 90%;
+    margin: 25px auto;
+    color: #FFC000;
+    text-align: right;
+    font-size: 70px;
+    font-variation-settings: "wdth" 4, "wght" 787;
+
+
+}
+
+ .finalizar-carrito {
+    width: 80%;
+    margin: 30px auto;
+    padding: 12px;
+    display: block;
+    background-color: white;
+    color: black;
+    border: none;
+    font-family: 'Lambotype';
+    font-size: 22px;
+    font-variation-settings: "wdth" 4, "wght" 787;
+
+    
+}
+
+ .seguir-comprando {
+    display: block;
+    text-align: center;
+    margin: 20px auto;
+    color: #969696;
+    font-size: 24px;
+    font-family: 'Lambotype';
+    font-variation-settings: "wdth" 4, "wght" 787;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #555;
+}
+
+
+
+
+/* DETALLES PRODUCTO */
+
+.detalle-producto {
+    background-color: black;
+    color: white;
+}
+
+
+.detalle-producto h1 {
+    color: #FFFFFF;
+    font-size: 110px;
+    margin-bottom: 12px;
+    font-variation-settings: "wdth" 4, "wght" 787;
+    font-weight: bold;
+    width: 85%;
+    margin: 0 auto;
+}
+
+.detalle-producto img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+.detalle-producto h2 {
+    text-transform: uppercase;
+    color:#FFC000;
+    font-size: 45px;
+        font-variation-settings: "wdth" 4, "wght" 787;
+
+}
+
+.detalle-producto p {
+        text-transform: uppercase;
+        font-size: 18;
+
+}
+
+.detalle-producto .col-md-4 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detalle-producto button {
+    background-color: white;
+    color: black;
+    border: none;
+    padding: 12px;
+    font-family: 'Lambotype';
+    font-size: 18px;
+            font-variation-settings: "wdth" 50, "wght" 763;
+
+}
+
+.volver-carta {
+    text-align: center;
+    margin-top: 30px;
+        padding-bottom: 22px;
+
+}
+
+.volver-carta a {
+    color: #969696;
+}
+
+
+
+.detalle-producto h3 {
+    text-transform: uppercase;
+    color: #FFC000;
+    font-size: 35px;
+    font-variation-settings: "wdth" 4, "wght" 787;
+}
+
+.precio-detalle,.precio-extra {
+    color: #FFC000;
+}
+.precio-detalle {
+    font-size: 45px;
+    font-variation-settings: "wdth" 4, "wght" 787;
+    margin-left: 50px;
+}
+
+.detalle-producto .col-md-3 img {
+    margin-left: 30px;
+    margin-right: 0;
+}
+
+.detalle-producto .row {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.detalle-producto form label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* PEDIDO CONFIRMADO */
+
+.pedido-confirmado {
+    background-color: black;
+    color: white;
+    text-align: center;
+    min-height: 500px;
+    padding: 100px 20px;
+}
+
+.pedido-confirmado h1 {
+    color: #FFC000;
+    font-size: 70px;
+    font-variation-settings: "wdth" 4, "wght" 787;
+    margin-bottom: 30px;
+}
+
+.pedido-confirmado p {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.pedido-confirmado .numero-pedido {
+    color: #FFC000;
+    font-size: 26px;
+}
+
+.pedido-confirmado a {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 25px;
+    background-color: white;
+    color: black;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+
+ /* ofertas */
+.oferta-carrito {
+    text-align: right;
+    margin-right: 5%;
+    margin-top: 20px;
+}
+
+
+
+/* carrusel */
+
+.carrusel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 600px;
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.contenido-carrusel {
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contenido-carrusel h2 {
+    font-family: "Lambotype";
+    font-size: 50px;
+    font-weight: 400;
+    color: black;
+    
+}
+
+.contenido-carrusel h1 {
+    font-family: "Lambotype";
+    font-size: 90px;
+    font-variation-settings: "wght" 787, "wdth" 4;
+    color: #494949;
+}
+
+.contenido-carrusel img {
+    width: 550px;
+
+    height: 280px;
+    margin-bottom: 25px;
+}
+
+.flecha {
+    background: white;
+    border: 1px solid black;
+    border-radius: 10px;
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+}
+
+.botones-carrusel {
+    display: flex;
+    gap: 20px;
+}
+
+.botones-carrusel a {
+    padding: 12px 20px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    border-bottom: 2px solid #999;
+}
+
+#explorarMenu {
+    background-color: #917300;
+    color: white;
+}
+

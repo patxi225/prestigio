@@ -77,7 +77,7 @@
                     <b>VER DETALLES</b>
                 </a>
 
-                <form action="index.php?controller=producto&action=addToCart" method="POST">
+                <form action="index.php?controller=producto&action=añadirCarrito" method="POST">
 
                     <input type="hidden" name="id"
                            value="<?php echo $producto->id; ?>">

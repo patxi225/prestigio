@@ -3,13 +3,13 @@
 
 
 
+
 <?php
 
+include_once __DIR__ . "/../config/dataBase.php";
+include_once __DIR__ . "/ProductoDAO.php";
 
 
-include_once __DIR__ . "/../models/ProductoDAO.php";
-include_once __DIR__ . "/../models/Producto.php";
-include_once __DIR__ . "/../models/PedidoDAO.php";
 
 class PedidoDAO
 {
@@ -17,21 +17,31 @@ class PedidoDAO
     {
         global $conexion;
         $total = 0;
+        $productosPedido = [];
         foreach ($carrito as $item) {
             $producto = ProductoDAO::getById($item["id"]);
             $precio = $producto->precio;
+            $ingredientesPedido = [];
 
             foreach ($item["ingredientes"] as $id) {
                 $consulta = $conexion->prepare(
-                    "SELECT precio_extra FROM ingredientes WHERE id = :id"
+                    "SELECT * FROM ingredientes WHERE id = :id"
                 );
                 $consulta->execute(["id" => $id]);
                 $ingrediente = $consulta->fetchObject();
 
                 $precio += $ingrediente->precio_extra;
+                $ingredientesPedido[] = $ingrediente;
             }
 
             $total += $precio * $item["cantidad"];
+
+            $productosPedido[] = [
+                "producto" => $producto,
+                "precio" => $precio,
+                "cantidad" => $item["cantidad"],
+                "ingredientes" => $ingredientesPedido
+            ];
         }
 
         // para guardar el pedido
@@ -48,29 +58,16 @@ class PedidoDAO
         ]);
 
         $pedidoId = $conexion->lastInsertId();
-
         // Guardar los productos
 
-        foreach ($carrito as $item) {
+        foreach ($productosPedido as $item) {
 
-            $producto = ProductoDAO::getById($item["id"]);
-            $precio = $producto->precio;
+            $producto = $item["producto"];
+            $precio = $item["precio"];
 
             $sql = "INSERT INTO pedido_detalle
                     (pedido_id, producto_id, nombre_producto, precio_unitario, cantidad, subtotal)
                     VALUES (:pedido, :producto, :nombre, :precio, :cantidad, :subtotal)";
-
-            foreach ($item["ingredientes"] as $id) {
-
-                $consulta = $conexion->prepare(
-                    "SELECT precio_extra FROM ingredientes WHERE id = :id"
-                );
-
-                $consulta->execute(["id" => $id]);
-                $ingrediente = $consulta->fetchObject();
-
-                $precio += $ingrediente->precio_extra;
-            }
 
             $consulta = $conexion->prepare($sql);
 
@@ -85,70 +82,27 @@ class PedidoDAO
 
             $detalleId = $conexion->lastInsertId();
 
-            // GUARDAR LOS INGREDIENTES
+            // guardar lo singredientes
 
-            foreach ($item["ingredientes"] as $id) {
-
-                $consulta = $conexion->prepare(
-                    "SELECT * FROM ingredientes WHERE id = :id"
-                );
-
-                $consulta->execute(["id" => $id]);
-                $ingrediente = $consulta->fetchObject();
+            foreach ($item["ingredientes"] as $ingrediente) {
 
                 $sql = "INSERT INTO pedido_detalle_ingrediente
                         (pedido_detalle_id, ingrediente_id, nombre_ingrediente, precio_extra, accion)
-                        VALUES (:detalle, :ingrediente, :nombre, :precio, 'añadir')";
+                        VALUES (:detalle, :ingrediente, :nombre, :precio, 'añadido')";
 
                 $consulta = $conexion->prepare($sql);
 
-                $consulta->execute(["detalle" => $detalleId,"ingrediente" => $ingrediente->id, "nombre" => $ingrediente->nombre, "precio" => $ingrediente->precio_extra]);
+                $consulta->execute([
+                    "detalle" => $detalleId,
+                    "ingrediente" => $ingrediente->id,
+                    "nombre" => $ingrediente->nombre,
+                    "precio" => $ingrediente->precio_extra
+                ]);
             }
         }
+
         return $pedidoId;
     }
 
-
-public function finalizarCompra()
-{
-    // si el usario inica la sesion
-    if (!isset($_SESSION["usuario"])) {
-        header("Location: index.php?controller=usuario&action=login");
-        exit;
-    }
-
-    $this->normalizarCarrito();
-
-    // comprovar que no este vacio
-    if (empty($_SESSION["carrito"])) {
-        header("Location: index.php?controller=producto&action=verCarrito");
-        exit;
-    }
-
-    $usuarioId = $_SESSION["usuario"]->id;
-
-    // guarda el pedido
-    $pedidoId = PedidoDAO::crearPedido($usuarioId, $_SESSION["carrito"]);
-
-    if ($pedidoId) {
-
-        $_SESSION["ultimoPedido"] = $pedidoId;
-
-        // vaciarlo
-        $_SESSION["carrito"] = [];
-
-        header("Location: index.php?controller=producto&action=pedidoConfirmado");
-        exit;
-    } else {
-        echo "No se ha podido realizar el pedido.";
-    }
-}
-
-public function pedidoConfirmado()
-{
-    $pedidoId = $_SESSION["ultimoPedido"];
-    $view = __DIR__ . "/../views/productos/pedidoConfirmado.php";
-    include __DIR__ . "/../views/main.php";
-}
 
 }

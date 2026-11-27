@@ -4,9 +4,9 @@
 include_once __DIR__ . "/../models/ProductoDAO.php";
 include_once __DIR__ . "/../models/Producto.php";
 include_once __DIR__ . "/../models/PedidoDAO.php";
+include_once __DIR__ . "/../models/OfertaDAO.php";
 
-class ProductoController
-{
+class ProductoController{
 
 
         public function home()
@@ -16,39 +16,26 @@ class ProductoController
             include_once __DIR__ . "/../views/main.php";
         }
 
-    private function normalizarCarrito()
-    {
-        if (!isset($_SESSION["carrito"])) {
-            $_SESSION["carrito"] = [];
-        }
-
-        $carritoNuevo = [];
-
-        foreach ($_SESSION["carrito"] as $id => $item) {
-
-            if (is_array($item)) {
-
-                $carritoNuevo[$id] = $item;
-
-            } else {
-
-                $clave = $id . "_";
-
-                $carritoNuevo[$clave] = [
-                    "id" => $id,
-                    "cantidad" => $item,
-                    "ingredientes" => []
-                ];
-
-            }
-
-        }
-
-        $_SESSION["carrito"] = $carritoNuevo;
+public function normalizarCarrito(){
+    if (!isset($_SESSION["carrito"])) {
+        $_SESSION["carrito"] = [];
     }
 
-public function index()
-{
+    foreach ($_SESSION["carrito"] as $id => $item) {
+
+        if (!is_array($item)) {
+
+            $_SESSION["carrito"][$id] = [
+                "id" => $id,
+                "cantidad" => $item,
+                "ingredientes" => []
+            ];
+
+        }
+    }
+}
+
+public function index(){
     $productos = ProductoDAO::getAll();
 
     $categorias = [1 => "ENTRANTES", 2 => "PRIMEROS", 3 => "SEGUNDOS", 4 => "POSTRES" ];
@@ -75,41 +62,49 @@ public function api()
 
     echo json_encode("hola");
 }
-    public function addToCart()
-    {
-        $this->normalizarCarrito();
+    
+public function añadirCarrito()
+{
+    $this->normalizarCarrito();
 
-        $id = $_POST["id"];
+    $id = $_POST["id"];
 
-        $ingredientes = [];
+    $ingredientes = [];
 
-        if (isset($_POST["ingredientes"])) {
-            $ingredientes = $_POST["ingredientes"];
-        }
-
-        $clave = $id . "_" . implode("-", $ingredientes);
-
-        if (isset($_SESSION["carrito"][$clave])) {
-
-            $_SESSION["carrito"][$clave]["cantidad"]++;
-
-        } else {
-
-            $_SESSION["carrito"][$clave] = [
-                "id" => $id,
-                "cantidad" => 1,
-                "ingredientes" => $ingredientes
-            ];
-
-        }
-
-header("Location: index.php?controller=producto&action=verCarrito");
-        exit;
+    if (isset($_POST["ingredientes"])) {
+        $ingredientes = $_POST["ingredientes"];
     }
 
+    // comprobar si el producto ya existe
+    $claveNormal = $id . "_";
 
-public function verCarrito()
-{
+    if (!empty($ingredientes) && isset($_SESSION["carrito"][$claveNormal])) {
+        unset($_SESSION["carrito"][$claveNormal]);
+    }
+
+    $clave = $id . "_" . implode("-", $ingredientes);
+
+    if (isset($_SESSION["carrito"][$clave])) {
+
+        $_SESSION["carrito"][$clave]["cantidad"]++;
+
+    } else {
+
+        $_SESSION["carrito"][$clave] = [
+            "id" => $id,
+            "cantidad" => 1,
+            "ingredientes" => $ingredientes
+        ];
+
+    }
+
+    header("Location: index.php?controller=producto&action=verCarrito");
+    exit;
+}
+
+
+
+public function verCarrito(){
     $this->normalizarCarrito();
 
     $productos = [];
@@ -152,10 +147,58 @@ public function verCarrito()
 
             $productos[] = $producto;
         }
+    
+    
+    
+    
+        }
+
+
+
+
+// OFERTA 3X2
+$oferta3x2 = OfertaDAO::oferta3x2();
+$preciosPostres = [];
+
+if ($oferta3x2) {
+    foreach ($productos as $producto) {
+        if ($producto->categoria_id == 4) {
+            for ($i = 0; $i < $producto->cantidad; $i++) {
+                $preciosPostres[] = $producto->precioUnidad;
+            }
+        }
     }
+}
+
+$descuento3x2 = 0;
+
+if ($oferta3x2) {
+
+    sort($preciosPostres);
+
+    $cantidadGratis = floor(count($preciosPostres) / 3);
+
+    for ($i = 0; $i < $cantidadGratis; $i++) {
+        $descuento3x2 += $preciosPostres[$i];
+    }
+}
+
+
+// OFERTA DEL 5%
+$totalCon3x2 = $total - $descuento3x2;
+
+$oferta = OfertaDAO::oferta100();
+
+$descuento = 0;
+
+if ($oferta && $totalCon3x2 > $oferta->compra_minima) {
+    $descuento = round($totalCon3x2 * ($oferta->valor / 100), 2);
+}
+
+$totalFinal = $totalCon3x2 - $descuento;
+
 
     $view = __DIR__ . "/../views/productos/carrito.php";
-
     include __DIR__ . "/../views/main.php";
 }
 
@@ -216,16 +259,14 @@ public function actualizarCantidad()
         $producto = ProductoDAO::getById($id);
 
         if ($producto) {
-
             $ingredientes = ProductoDAO::getIngredientes($id);
-
             $view = __DIR__ . "/../views/productos/show.php";
-
             include __DIR__ . "/../views/main.php";
 
         } else {
 
-            echo "Producto no encontrado.";
+
+            echo "no se ha encontraddo ";
 
         }
     }
@@ -233,6 +274,7 @@ public function actualizarCantidad()
     
 public function finalizarCompra()
 {
+    // si el usario inica la sesion
     if (!isset($_SESSION["usuario"])) {
         header("Location: index.php?controller=usuario&action=login");
         exit;
@@ -240,6 +282,7 @@ public function finalizarCompra()
 
     $this->normalizarCarrito();
 
+    // comprovar que no este vacio
     if (empty($_SESSION["carrito"])) {
         header("Location: index.php?controller=producto&action=verCarrito");
         exit;
@@ -247,25 +290,25 @@ public function finalizarCompra()
 
     $usuarioId = $_SESSION["usuario"]->id;
 
+    // guarda el pedido
     $pedidoId = PedidoDAO::crearPedido($usuarioId, $_SESSION["carrito"]);
 
     if ($pedidoId) {
         $_SESSION["ultimoPedido"] = $pedidoId;
+        // vaciarlo
         $_SESSION["carrito"] = [];
 
         header("Location: index.php?controller=producto&action=pedidoConfirmado");
         exit;
     } else {
-        echo "No se ha podido realizar el pedido.";
+        echo "error al crear el pedido";
     }
 }
 
-public function pedidoConfirmado()
-{
+
+public function pedidoConfirmado(){
     $pedidoId = $_SESSION["ultimoPedido"];
-
     $view = __DIR__ . "/../views/productos/pedidoConfirmado.php";
-
     include __DIR__ . "/../views/main.php";
 }
 

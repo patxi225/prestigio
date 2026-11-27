@@ -34,7 +34,7 @@
 
         fetch("http://localhost/prestigio/?controller=producto&action=api",
             {
-                method: "POS",
+                method: "POST",
                 body: JSON.stringify(id)
 
             }

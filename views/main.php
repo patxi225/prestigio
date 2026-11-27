@@ -9,15 +9,10 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/estilos.css?v11">
-
-    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/estilos.css?v22">
 
 
-    <!-- para cargar el css del carrito -->
-    <?php if (isset($_GET["action"]) && $_GET["action"] == "verCarrito") { ?>
-    <link rel="stylesheet" href="css/carrito.css?v4">
-<?php } ?>
+    
 
 </head>
 
@@ -29,13 +24,13 @@
 <div class="header-contenido">
 
     <a href="index.php?controller=producto&action=index" class="header-menu">
-        <span class="icono-menu">☰</span>
         <span>MENÚ</span>
+        <img src="img/menu.svg" alt="menu">
     </a>
 
     <div class="header-logo">
         <a href="index.php?controller=producto&action=home">
-            <img src="img/logo-prestigio.png" alt="PRESTIGIO">
+            <img src="img/logo-prestigio.svg" alt="lgo">
         </a>
     </div>
 
@@ -43,7 +38,7 @@
 
         <div class="header-carrito">
             <a href="index.php?controller=producto&action=verCarrito">
-                <img src="img/carrito.svg" alt="Carrito">
+                <img src="img/carrito.svg" alt="carrito">
             </a>
         </div>
 
@@ -102,7 +97,7 @@
                 </div>
 
                 <div class="col-6 col-md-3">
-                    <h3>SÍGUENOS</h3>
+                    <h3>SIGUENOS</h3>
 
                     <div class="redes-sociales">
                         <a href="#"><img src="img/instagram.svg" alt=""></a>
@@ -121,6 +116,8 @@
         </div>
 
     </footer>
+
+<script src="/prestigio/js/carrusel.js"></script>
 
 </body>
 </html>
