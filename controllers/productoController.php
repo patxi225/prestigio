@@ -9,6 +9,7 @@ include_once __DIR__ . "/../models/OfertaDAO.php";
 class ProductoController{
 
 
+    // muestra la pagina home
         public function home()
         {
             $view = __DIR__ . "/../views/productos/home.php";
@@ -16,37 +17,24 @@ class ProductoController{
             include_once __DIR__ . "/../views/main.php";
         }
 
+
+        // comprueba que el carrito exista en la sesion
 public function normalizarCarrito(){
     if (!isset($_SESSION["carrito"])) {
         $_SESSION["carrito"] = [];
     }
-
-    foreach ($_SESSION["carrito"] as $id => $item) {
-
-        if (!is_array($item)) {
-
-            $_SESSION["carrito"][$id] = [
-                "id" => $id,
-                "cantidad" => $item,
-                "ingredientes" => []
-            ];
-
-        }
-    }
 }
 
+// obtiene todos los productos y los muestra en la carta
 public function index(){
     $productos = ProductoDAO::getAll();
-
     $categorias = [1 => "ENTRANTES", 2 => "PRIMEROS", 3 => "SEGUNDOS", 4 => "POSTRES" ];
-
     $view = __DIR__ . "/../views/productos/listado.php";
 
     include_once __DIR__ . "/../views/main.php";
 }
 
-public function api()
-{
+public function api(){
     $metodo = $_SERVER["REQUEST_METHOD"];
     if($metodo == "GET") {
         $productos = ProductoDAO::getAllJson();
@@ -62,7 +50,7 @@ public function api()
 
     echo json_encode("hola");
 }
-    
+    // añade un producto al carrito o aumenta su cantidad.
 public function añadirCarrito()
 {
     $this->normalizarCarrito();
@@ -103,7 +91,8 @@ public function añadirCarrito()
 }
 
 
-
+// muestra los productos del carrito
+// tambien calcula los descuentos de las ofertas
 public function verCarrito(){
     $this->normalizarCarrito();
 

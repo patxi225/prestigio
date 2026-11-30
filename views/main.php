@@ -9,7 +9,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/estilos.css?v22">
+    <link rel="stylesheet" href="css/estilos.css?v25">
 
 
     
@@ -118,6 +118,7 @@
     </footer>
 
 <script src="/prestigio/js/carrusel.js"></script>
+<script src="/prestigio/js/ofertas.js"></script>
 
 </body>
 </html>

@@ -70,20 +70,18 @@ main {
 
 
 .header {
-
-  background-color: #202020;
-  height: 95px;
-  display: flex;
-  align-items: center;
-  padding: 0 4%;
+    background-color: #202020;
+    height: 95px;
+    display: flex;
+    align-items: center;
     position: fixed;
- width: 100%;
-
+    top: 0;
+    width: 100%;
+    z-index: 1000;
 }
 
 .header-contenido {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
     width: 100%;
 }
@@ -131,7 +129,7 @@ main {
 
 /* HEDER DE LA CARTA */
 
-.encabezado-carta 
+.header-carta 
 
 {
     height: 400px;
@@ -145,19 +143,19 @@ main {
     box-sizing: border-box;
 }
 
-.contenido-encabezado-carta {
+.contenido-header-carta {
 
     max-width: 550px;
 }
 
-.encabezado-carta h3 {
+.header-carta h3 {
 
     color: #917300;
     font-size: 16px;
     font-weight: bold;
 }
 
-.encabezado-carta h1 {
+.header-encabezado-carta h1 {
 
 
     color: #202020;
@@ -167,7 +165,7 @@ main {
 
 }
 
-.encabezado-carta p {
+.header-encabezado-carta p {
     color: #202020;
     font-size: 18px;
     margin: 0;
@@ -391,8 +389,10 @@ main {
 
 .formulario-usuario input {
     width: 100%;
+
+
     padding: 12px;
-    box-sizing: border-box;
+        box-sizing: border-box;
     border: 1px solid grey;
     font-family: 'Lambotype';
     font-size: 16px;
@@ -551,6 +551,7 @@ margin-bottom: 20px;
     height: 140px;
     object-fit: cover;
     padding-left: 0;
+    border: solid 3px #494949;
 }
 
 .pagina-carrito .producto h2 {
@@ -577,7 +578,7 @@ margin-bottom: 20px;
     gap: 10px;
 }
 
-.pagina-carrito .botondecarrito {
+.pagina-carrito  .botondecarrito {
     padding: 8px;
     border: 1px solid #999;
     background-color: black;
@@ -614,7 +615,8 @@ margin-bottom: 20px;
 }
 
  .seguir-comprando {
-    display: block;
+
+     display: block;
     text-align: center;
     margin: 20px auto;
     color: #969696;
@@ -784,7 +786,6 @@ margin-bottom: 20px;
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    min-height: 600px;
     background-color: white;
     padding: 20px;
     text-align: center;
@@ -823,9 +824,11 @@ margin-bottom: 20px;
     background: white;
     border: 1px solid black;
     border-radius: 10px;
-    width: 45px;
-    height: 45px;
-    font-size: 22px;
+    width: 60px;
+    height: 60px;
+    font-size: 25px;
+    margin-left: 5%;
+    margin-right: 5%;
 }
 
 .botones-carrusel {
@@ -846,3 +849,169 @@ margin-bottom: 20px;
     color: white;
 }
 
+.textoInformacion{
+        font-family: "Lambotype";
+
+        font-size: 18px;
+    text-align: center;
+    margin: 50px auto;
+    margin-left: 10%;
+    margin-right: 10%;
+    font-variation-settings: "wdth" 68;
+
+}
+
+/* ubicacion */
+
+.ubicacion-home {
+    height: 220px;
+    background-image: url('/prestigio/img/ubicacion.webp');
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    font-family: 'Lambotype', sans-serif;
+}
+
+.texto-ubicacion {
+    position: absolute;
+    top: 12%;
+    left: 8%;
+    color: white;}
+
+.texto-ubicacion h1 {
+    font-size: 64px;
+    font-variation-settings: "wdth" 4, "wght" 787;
+    margin-bottom: 12px;
+    
+}
+
+.texto-ubicacion a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background-color: white;
+    color: black;
+    text-decoration: none;
+    font-size: 14px;
+    font-variation-settings: "wdth" 34, "wght" 608;}
+.texto-ubicacion img {
+    width: 18px;
+}
+
+
+/* OFERTAS HOME */
+
+.ofertas-home {
+    width: 100%;
+    min-height: 670px;
+    padding-left: 2%;
+
+    background-position: center;
+    background-size: cover;
+    color: white;
+    font-family: 'Lambotype', sans-serif;
+    background-color: #202020;
+}
+
+/* PESTAÑAS */
+
+.pestanas-ofertas {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 35px;
+    margin-bottom: 35px;
+}
+
+.pestana {
+    background: none;
+    border: none;
+    border-bottom: 2px solid #777;
+    color: #888;
+    width: 130px;
+    cursor: pointer;
+    font-size: 15px;
+
+}
+
+.pestana.activa {
+    color: white;
+    border-bottom: 2px solid #FFC000;
+}
+
+.contenido-oferta {
+    display: none;
+    min-height: 420px;
+        padding-left: 15%;
+
+}
+
+.contenido-oferta.activa {
+    display: flex;
+    align-items: center;
+}
+
+
+.texto-oferta {
+    width: 45%;
+}
+
+
+.texto-oferta h2 {
+    font-size: 90px;
+    margin: 0;
+        font-variation-settings: "wdth" 4, "wght" 787;
+
+}
+
+.texto-oferta h1 {
+    font-size: 100px;
+        font-variation-settings: "wdth" 4, "wght" 787;
+
+    color : #FFC000;
+}
+
+.texto-oferta p {
+    font-size: 25px;
+    line-height: 1.2;
+    max-width: 380px;
+    margin-bottom: 25px;
+}
+
+/* BOTONES */
+
+.botones-oferta {
+    display: flex;
+    gap: 25px;
+}
+
+.botones-oferta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 22px;
+    background-color: #FFC000;
+    color: black;
+    text-decoration: none;
+}
+
+.botones-oferta a img {
+    width: 20px;
+}
+
+.botones-oferta .boton-carta {
+    background: transparent;
+    border: 1px solid #999;
+    color: white;
+}
+
+
+
+.ofertas-home {
+    background-image: url('../img/oferta-5.webp');
+}
+
+.ofertas-home.oferta-3x2 {
+    background-image: url('../img/oferta-3x2.webp');
+}

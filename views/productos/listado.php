@@ -1,7 +1,7 @@
 
-<section class="encabezado-carta">
+<section class="header-carta">
 
-    <div class="contenido-encabezado-carta">
+    <div class="contenido-header-carta">
         <h3>NUESTRA CARTA</h3>
         <h1>
             AUTÉNTICA COCINA<br>
