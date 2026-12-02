@@ -116,7 +116,6 @@
         </div>
 
     </footer>
-
 <script src="/prestigio/js/carrusel.js"></script>
 <script src="/prestigio/js/ofertas.js"></script>
 

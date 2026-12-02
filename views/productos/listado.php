@@ -19,10 +19,10 @@
 
 <nav class="menu-categorias">
 
-    <a href="#1">ENTRANTES</a>
-    <a href="#2">PRIMEROS</a>
-    <a href="#3">SEGUNDOS</a>
-    <a href="#4">POSTRES</a>
+    <a href="index.php?controller=producto&action=index&categoria=1">ENTRANTES</a>
+    <a href="index.php?controller=producto&action=index&categoria=2">PRIMEROS</a>
+    <a href="index.php?controller=producto&action=index&categoria=3">SEGUNDOS</a>
+    <a href="index.php?controller=producto&action=index&categoria=4">POSTRES</a>
 
 </nav>
 

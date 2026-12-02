@@ -1,26 +1,33 @@
+<h1>Admin Panel</h1>
 
+<h2>Añadir producto de prueba</h2>
 
+<form id="formularioProducto">
 
-    <h1>Admin Panel</h1>
+    <input type="text" id="nombreProducto" placeholder="Nombre del producto">
 
-    <section>
+    <input type="number" id="precioProducto" placeholder="Precio">
 
-        <form action="" id="eliminarProducto">
-            <input type="number" placeholder="QUE ID QUIERES ELIMINAR?">
-            
-        </form>
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Talla</th>
-                    <th>Precio</th>
-                </tr>
-            </thead>
-            <tbody id="productos">
-            </tbody>
-        </table>
-    </section>
+    <button type="submit">Enviar datos</button>
 
+</form>
 
+<section>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        <tbody id="productos">
+        </tbody>
+    </table>
+
+</section>
+
+<script src="/prestigio/js/api.js"></script>

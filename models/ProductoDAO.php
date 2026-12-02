@@ -65,4 +65,17 @@ public static function getAll()
 
         return $consulta->fetchAll(PDO::FETCH_OBJ);
     }
+
+    // OBTENER TODOS LOS PRODUCTOS PARA LA API
+    public static function getAllJson()
+{
+    global $conexion;
+
+    $sql = "SELECT * FROM productos";
+
+    $consulta = $conexion->query($sql);
+
+    return $consulta->fetchAll(PDO::FETCH_OBJ);
 }
+}
+

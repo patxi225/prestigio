@@ -25,30 +25,40 @@ public function normalizarCarrito(){
     }
 }
 
-// obtiene todos los productos y los muestra en la carta
+// obtiene todos los productos y los muestra en la carta, tambien hace que el menu de categorias funcione
 public function index(){
     $productos = ProductoDAO::getAll();
-    $categorias = [1 => "ENTRANTES", 2 => "PRIMEROS", 3 => "SEGUNDOS", 4 => "POSTRES" ];
-    $view = __DIR__ . "/../views/productos/listado.php";
 
+    if (isset($_GET["categoria"])) {
+        $categoria = $_GET["categoria"];
+
+        $productos = array_filter($productos, function($producto) use ($categoria) {
+            return $producto->categoria_id == $categoria;
+        });
+    }
+
+    $categorias = [1 => "ENTRANTES", 2 => "PRIMEROS", 3 => "SEGUNDOS", 4 => "POSTRES" ];
+
+    $view = __DIR__ . "/../views/productos/listado.php";
     include_once __DIR__ . "/../views/main.php";
 }
 
+// Gestiona las peticiones GET y POST de la API
 public function api(){
+
     $metodo = $_SERVER["REQUEST_METHOD"];
-    if($metodo == "GET") {
+
+    if ($metodo == "GET") {
         $productos = ProductoDAO::getAllJson();
         echo json_encode($productos);
-    } else if($metodo == "POST") {
-        $datos = json_decode(file_get_contents("php://input"), true);
-        // http_response_code(500);
-        ProductoDAO::destroy($datos);
-        echo json_encode("el numero recibido es: " . $datos);
-        
-    }
+    } 
+    
+    
+    else if ($metodo == "POST") {
+    $datos = json_decode(file_get_contents("php://input"), true);
+    echo json_encode($datos);
 
-
-    echo json_encode("hola");
+}
 }
     // añade un producto al carrito o aumenta su cantidad.
 public function añadirCarrito()

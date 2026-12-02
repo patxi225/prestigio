@@ -18,27 +18,30 @@ function mostrarPlato() {
     document.getElementById("comprarPlato").textContent = "COMPRAR " + platos[posicion].precio + " €";
     document.getElementById("comprarPlato").href = "index.php?controller=producto&action=show&id=" + platos[posicion].id;
 }
+if (document.getElementById("anterior") != null) {
 
-document.getElementById("anterior").addEventListener("click", function () {
+    document.getElementById("anterior").addEventListener("click", function () {
 
-    posicion--;
+        posicion--;
 
-    if (posicion < 0) {
-        posicion = platos.length - 1;
-    }
+        if (posicion < 0) {
+            posicion = platos.length - 1;
+        }
 
-    mostrarPlato();
+        mostrarPlato();
 
-});
+    });
 
-document.getElementById("siguiente").addEventListener("click", function () {
+    document.getElementById("siguiente").addEventListener("click", function () {
 
-    posicion++;
+        posicion++;
 
-    if (posicion >= platos.length) {
-        posicion = 0;
-    }
+        if (posicion >= platos.length) {
+            posicion = 0;
+        }
 
-    mostrarPlato();
+        mostrarPlato();
 
-});
+    });
+
+}
