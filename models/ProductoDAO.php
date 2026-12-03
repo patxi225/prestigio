@@ -77,5 +77,37 @@ public static function getAll()
 
     return $consulta->fetchAll(PDO::FETCH_OBJ);
 }
+
+// INSERTAR UN PRODUCTO
+public static function insertar($nombre, $descripcion, $precio, $imagen, $categoria)
+{
+    global $conexion;
+
+    $sql = "INSERT INTO productos (nombre, descripcion, precio, imagen, categoria_id, activo)
+            VALUES (:nombre, :descripcion, :precio, :imagen, :categoria, 1)";
+
+    $consulta = $conexion->prepare($sql);
+
+    return $consulta->execute([
+        "nombre" => $nombre,
+        "descripcion" => $descripcion,
+        "precio" => $precio,
+        "imagen" => $imagen,
+        "categoria" => $categoria
+    ]);
+}
+
+// ELIMINAR UN PRODUCTO
+public static function eliminar($id)
+{
+    global $conexion;
+
+    $sql = "DELETE FROM productos WHERE id = :id";
+
+    $consulta = $conexion->prepare($sql);
+
+    return $consulta->execute(["id" => $id]);
+}
+
 }
 

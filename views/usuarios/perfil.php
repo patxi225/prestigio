@@ -1,14 +1,63 @@
+<form class="formulario-usuario" action="index.php?controller=usuario&action=actualizarPerfil" method="POST">
 
+    <h1>PERFIL DE USUARIO</h1>
 
-<div class="perfil-usuario">
+    <label>Nombre</label>
+    <input type="text" name="nombre" value="<?= $usuario->nombre ?>" required>
 
-<h1>PERFIL DE USUARIO</h1>
+    <label>Email</label>
+    <input type="email" name="email" value="<?= $usuario->email ?>" required>
 
+    <label>Teléfono</label>
+    <input type="text" name="telefono" value="<?= $usuario->telefono ?>">
 
-    <p><strong>Nombre:</strong> <?= $usuario->nombre ?></p>
-    <p><strong>Email:</strong> <?= $usuario->email ?></p>
-    <p><strong>Telefono:</strong> <?= $usuario->telefono ?></p>
-    <p><strong>Direccion:</strong> <?= $usuario->direccion ?></p>
-    <p><strong>Fecha de nacimiento:</strong> <?= $usuario->fecha_nacimiento ?></p>
+    <label>Dirección</label>
+    <input type="text" name="direccion" value="<?= $usuario->direccion ?>">
+
+    <label>Día de nacimiento</label>
+    <input type="date" name="fecha_nacimiento" value="<?= $usuario->fecha_nacimiento ?>">
+
+    <button type="submit">GUARDAR CAMBIOS</button>
+
+</form>
+
+<div class="historial-pedidos">
+
+    <h2>HISTORIAL DE PEDIDOS</h2>
+
+    <?php if (count($pedidos) > 0): ?>
+
+        <?php foreach ($pedidos as $pedido): ?>
+
+            <div class="pedido">
+
+                <p><strong>Pedido:</strong> #<?= $pedido->id ?></p>
+                <p><strong>Fecha:</strong> <?= $pedido->fecha_pedido ?></p>
+                <?php
+
+                $detalles = UsuarioDAO::obtenerDetallesPedido($pedido->id);
+
+                foreach ($detalles as $detalle):
+
+                ?>
+
+                    <p>
+                        <?= $detalle->nombre_producto ?>
+                        x<?= $detalle->cantidad ?>
+                        - <?= $detalle->subtotal ?> €
+                    </p>
+
+                <?php endforeach; ?>
+                <p><strong>Total:</strong> <?= $pedido->total ?> €</p>
+
+            </div>
+
+        <?php endforeach; ?>
+
+    <?php else: ?>
+
+        <p>Todavía no tienes pedidos.</p>
+
+    <?php endif; ?>
 
 </div>

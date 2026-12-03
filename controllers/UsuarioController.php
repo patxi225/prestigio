@@ -10,14 +10,18 @@ class UsuarioController
         include __DIR__ . "/../views/main.php";
     }
 
-    public function validarLogin()
+
+public function validarLogin()
 {
     $email = $_POST["email"];
     $password = $_POST["password"];
 
     $usuario = UsuarioDAO::login($email);
 
-if ($usuario && $password == $usuario->password) {
+    if ($usuario && $password == $usuario->password) {
+
+        session_regenerate_id(true);
+
         $_SESSION["usuario"] = $usuario;
 
         header("Location: index.php?controller=producto&action=home");
@@ -28,6 +32,7 @@ if ($usuario && $password == $usuario->password) {
         echo "Email o contraseña incorrectos";
     }
 }
+
 
 public function registro()
 {
@@ -55,8 +60,7 @@ $password = $_POST["password"];
         exit;
     }
 }
-public function perfil()
-{
+public function perfil(){
     if (!isset($_SESSION["usuario"])) {
         header("Location: index.php?controller=usuario&action=login");
         exit;
@@ -64,8 +68,32 @@ public function perfil()
 
     $usuario = $_SESSION["usuario"];
 
+    $pedidos = UsuarioDAO::obtenerPedidos($usuario->id);
+
     $view = __DIR__ . "/../views/usuarios/perfil.php";
     include __DIR__ . "/../views/main.php";
+}
+public function actualizarPerfil(){
+    if (!isset($_SESSION["usuario"])) {
+        header("Location: index.php?controller=usuario&action=login");
+        exit;
+    }
+
+    $usuario = $_SESSION["usuario"];
+
+    UsuarioDAO::actualizar(
+        $usuario->id,
+        $_POST["nombre"],
+        $_POST["email"],
+        $_POST["telefono"],
+        $_POST["direccion"],
+        $_POST["fecha_nacimiento"]
+    );
+
+    $_SESSION["usuario"] = UsuarioDAO::login($_POST["email"]);
+
+    header("Location: index.php?controller=usuario&action=perfil");
+    exit;
 }
 }
 

@@ -9,7 +9,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/estilos.css?v25">
+    <link rel="stylesheet" href="css/estilos.css?v29">
 
 
     
@@ -30,7 +30,7 @@
 
     <div class="header-logo">
         <a href="index.php?controller=producto&action=home">
-            <img src="img/logo-prestigio.svg" alt="lgo">
+            <img src="img/logo.svg" alt="lgo">
         </a>
     </div>
 
@@ -79,7 +79,9 @@
                     <h3>RESTAURANTE</h3>
                     <a href="#">NUESTRA HISTORIA</a>
                     <a href="#">NUESTRA COCINA</a>
-                    <a href="#">TRABAJA CON NOSOTROS</a>
+                    <div class="footer-admin">
+                        <a href="index.php?controller=admin&action=index">ADMINISTRACIÓN</a>
+                    </div>
                 </div>
 
                 <div class="col-6 col-md-3">

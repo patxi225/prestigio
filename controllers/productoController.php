@@ -44,22 +44,93 @@ public function index(){
 }
 
 // Gestiona las peticiones GET y POST de la API
+
+
 public function api(){
 
     $metodo = $_SERVER["REQUEST_METHOD"];
 
+    // CONSULTAR PRODUCTOS (GET)
     if ($metodo == "GET") {
+
         $productos = ProductoDAO::getAllJson();
         echo json_encode($productos);
-    } 
-    
-    
+
+    }
+
+    // AÑADIR PRODUCTO (POST)
     else if ($metodo == "POST") {
-    $datos = json_decode(file_get_contents("php://input"), true);
-    echo json_encode($datos);
+
+        $datos = json_decode(file_get_contents("php://input"), true);
+
+        if (
+            isset($datos["nombre"]) &&
+            isset($datos["descripcion"]) &&
+            isset($datos["precio"]) &&
+            isset($datos["imagen"]) &&
+            isset($datos["categoria_id"]) &&
+            $datos["nombre"] != "" &&
+            is_numeric($datos["precio"]) &&
+            $datos["precio"] > 0 &&
+            is_numeric($datos["categoria_id"])
+        ) {
+
+            $insertado = ProductoDAO::insertar(
+                $datos["nombre"],
+                $datos["descripcion"],
+                $datos["precio"],
+                $datos["imagen"],
+                $datos["categoria_id"]
+            );
+
+            if ($insertado) {
+                echo json_encode([
+                    "mensaje" => "Producto guardado"
+                ]);
+            }
+
+        } else {
+
+            echo json_encode([
+                "mensaje" => "error, los datos no son validos"
+            ]);
+
+        }
+
+    }
+
+    // ELIMINAR PRODUCT0
+    else if ($metodo == "DELETE") {
+
+        $datos = json_decode(file_get_contents("php://input"), true);
+
+        if (isset($datos["id"]) && is_numeric($datos["id"]) && $datos["id"] > 0) {
+
+            $eliminado = ProductoDAO::eliminar($datos["id"]);
+
+            if ($eliminado) {
+                echo json_encode([
+                    "mensaje" => "Producto eliminado correctamente"
+                ]);
+            }
+
+        } else {
+
+            echo json_encode([
+                "mensaje" => "ID no válido"
+            ]);
+
+        }
+
+    }
 
 }
-}
+
+
+
+
+
+
     // añade un producto al carrito o aumenta su cantidad.
 public function añadirCarrito()
 {
