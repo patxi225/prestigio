@@ -124,6 +124,52 @@ public function api(){
 
     }
 
+
+// ACTUALIZAR PRODUCTO (PUT)
+else if ($metodo == "PUT") {
+
+    $datos = json_decode(file_get_contents("php://input"), true);
+
+    if (
+        isset($datos["id"]) &&
+        isset($datos["nombre"]) &&
+        isset($datos["descripcion"]) &&
+        isset($datos["precio"]) &&
+        isset($datos["imagen"]) &&
+        isset($datos["categoria_id"]) &&
+        $datos["id"] > 0 &&
+        $datos["nombre"] != "" &&
+        is_numeric($datos["precio"]) &&
+        $datos["precio"] > 0 &&
+        is_numeric($datos["categoria_id"])
+    ) {
+
+        $actualizado = ProductoDAO::actualizar(
+            $datos["id"],
+            $datos["nombre"],
+            $datos["descripcion"],
+            $datos["precio"],
+            $datos["imagen"],
+            $datos["categoria_id"]
+        );
+
+        if ($actualizado) {
+            echo json_encode([
+                "mensaje" => "Producto actualizado"
+            ]);
+        }
+
+    } else {
+
+        echo json_encode([
+            "mensaje" => "Datos no válidos"
+        ]);
+
+    }
+
+}
+
+
 }
 
 
@@ -167,8 +213,8 @@ public function añadirCarrito()
 
     }
 
-    header("Location: index.php?controller=producto&action=verCarrito");
-    exit;
+header("Location: " . $_SERVER["HTTP_REFERER"]);
+exit;
 }
 
 

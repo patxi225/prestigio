@@ -11,7 +11,7 @@
         <h3>EL ARTE DE LA PASTA</h3>
         <h1>LA PERFECCIÓN DE LA<br> COCINA ITALIANA</h1>
 
-        <a href="index.php?controller=producto&action=index">
+        <a href="index.php?controller=producto&action=index" class="boton-home boton-blanco">
             EXPLORA EL MENÚ
             <img src="img/right-arrow.png" alt="">
         </a>
@@ -22,8 +22,10 @@
 <div class="seleccion-chef">
     <div class="texto-chef">
         <h2>SELECCIÓN DE NUESTRO CHEF</h2>
-        <h3>DESCUBRE NUESTROS PLATOS <img src="img/right-arrow.png" alt=""></h3>
-
+        <a href="index.php?controller=producto&action=index" class="enlace-chef">
+    DESCUBRE NUESTROS PLATOS
+            <img src="img/right-arrow.png" alt="">
+        </a>
     </div>
 
 </div>
@@ -47,12 +49,13 @@
 
         <div class="botones-carrusel">
 
-            <a id="explorarMenu"  href="index.php?controller=producto&action=index">
-                EXPLORA EL MENÚ →
+            <a id="explorarMenu" href="index.php?controller=producto&action=index" class="boton-home boton-dorado">
+                EXPLORA EL MENÚ
+                <img src="img/right-arrow.png" alt="">
             </a>
 
-            <a id="comprarPlato" href="index.php?controller=producto&action=show&id=1">
-                COMPRAR 30 € 
+            <a id="comprarPlato" href="index.php?controller=producto&action=show&id=1" class="boton-home boton-blanco">
+                COMPRAR 30 €
             </a>
 
         </div>
@@ -75,7 +78,7 @@
 
     <div class="texto-ubicacion">
         <h1>UBICACIÓN</h1>
-        <a href="https://www.google.com/maps/place/Restaurant+PRESTIGE/@41.3945223,1.0959616,17.54z/data=!4m6!3m5!1s0x12a6af56309fb7e1:0x38a4192298781584!8m2!3d41.3946181!4d1.0986735!16s%2Fg%2F11vy8c9b0z?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" >
+        <a href="https://www.google.com/maps/place/Restaurant+PRESTIGE/@41.3945223,1.0959616,17.54z/data=!4m6!3m5!1s0x12a6af56309fb7e1:0x38a4192298781584!8m2!3d41.3946181!4d1.0986735!16s%2Fg%2F11vy8c9b0z?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" class="boton-home boton-blanco" >
             ENCUÉNTRANOS
             <img src="img/right-arrow.png" alt="">
         </a>
@@ -99,40 +102,39 @@
     </div>
 
 
+
     <!-- OFERTA DEL 5% -->
 
-    <div id="oferta5" class="contenido-oferta activa">
+<div id="oferta5" class="contenido-oferta activa">
 
-        <div class="texto-oferta">
+    <div class="texto-oferta">
 
-            <h2>OFERTAS</h2>
-            <h1>5%</h1>
+        <h2>OFERTAS</h2>
+        <h1>5%</h1>
 
-            <p>
-                SI TU COMPRA SUPERA LOS 100 €,
-                DISFRUTA DE UN 5% DE DESCUENTO
-                EN TODO TU PEDIDO.
-            </p>
+        <p>
+            SI TU COMPRA SUPERA LOS 100 €,
+            DISFRUTA DE UN 5% DE DESCUENTO
+            EN TODO TU PEDIDO.
+        </p>
 
-            <div class="botones-oferta">
+        <div class="botones-oferta">
 
-                <a href="index.php?controller=producto&action=index">
-                    DESCUBRIR
-                    <img src="img/right-arrow.png" alt="">
-                </a>
+            <a href="index.php?controller=producto&action=index" class="boton-home boton-dorado">
+                DESCUBRIR
+                <img src="img/right-arrow.png" alt="">
+            </a>
 
-                <a href="index.php?controller=producto&action=index" class="boton-carta">
-                    VER CARTA
-                    <img src="img/menu.svg" alt="">
-                </a>
-
-            </div>
+            <a href="index.php?controller=producto&action=index" class="boton-home boton-transparente">
+                VER CARTA
+                <img src="img/menu.svg" alt="">
+            </a>
 
         </div>
 
-
-
     </div>
+
+</div>
 
 
     <!-- OFERTA 3X2 -->
@@ -153,12 +155,12 @@
 
             <div class="botones-oferta">
 
-                <a href="index.php?controller=producto&action=index">
+                <a href="index.php?controller=producto&action=index" class="boton-home boton-dorado">
                     POSTRES
                     <img src="img/right-arrow.png" alt="">
                 </a>
 
-                <a href="index.php?controller=producto&action=index" class="boton-carta">
+                <a href="index.php?controller=producto&action=index" class="boton-home boton-transparente">
                     VER CARTA
                     <img src="img/menu.svg" alt="">
                 </a>

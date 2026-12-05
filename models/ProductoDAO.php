@@ -108,6 +108,30 @@ public static function eliminar($id)
 
     return $consulta->execute(["id" => $id]);
 }
+// ACTUALIZAR UN PRODUCTO
+public static function actualizar($id, $nombre, $descripcion, $precio, $imagen, $categoria)
+{
+    global $conexion;
+
+    $sql = "UPDATE productos
+            SET nombre = :nombre,
+                descripcion = :descripcion,
+                precio = :precio,
+                imagen = :imagen,
+                categoria_id = :categoria
+            WHERE id = :id";
+
+    $consulta = $conexion->prepare($sql);
+
+    return $consulta->execute([
+        "id" => $id,
+        "nombre" => $nombre,
+        "descripcion" => $descripcion,
+        "precio" => $precio,
+        "imagen" => $imagen,
+        "categoria" => $categoria
+    ]);
+}
 
 }
 

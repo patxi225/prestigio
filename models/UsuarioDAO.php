@@ -91,4 +91,18 @@ public static function obtenerDetallesPedido($pedido_id)
 
     return $consulta->fetchAll(PDO::FETCH_OBJ);
 }
+
+// OBTENER TODOS LOS USUARIOS
+public static function listarUsuarios()
+{
+    global $conexion;
+
+    $sql = "SELECT id, nombre, email, telefono, direccion, fecha_nacimiento
+            FROM usuarios";
+
+    $consulta = $conexion->prepare($sql);
+    $consulta->execute();
+
+    return $consulta->fetchAll(PDO::FETCH_OBJ);
+}
 }

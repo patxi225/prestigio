@@ -105,4 +105,13 @@ class PedidoDAO
     }
 
 
+public static function obtenerPedidos(){
+    global $conexion;
+    $sql = "SELECT * FROM pedidos ORDER BY fecha_pedido DESC";
+    $consulta = $conexion->query($sql);
+    return $consulta->fetchAll(PDO::FETCH_OBJ);
+}
+
+
+
 }

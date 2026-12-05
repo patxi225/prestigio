@@ -1,3 +1,12 @@
+<!-- SUMAR NUMERO DE PRODUCTOS EN EL CARRITO -->
+<?php
+$cantidadCarrito = 0;
+if (isset($_SESSION["carrito"])) {
+    foreach ($_SESSION["carrito"] as $producto) {
+        $cantidadCarrito += $producto["cantidad"];
+    }
+}?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -9,7 +18,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/estilos.css?v29">
+    <link rel="stylesheet" href="css/estilos.css?v32">
 
 
     
@@ -40,6 +49,9 @@
             <a href="index.php?controller=producto&action=verCarrito">
                 <img src="img/carrito.svg" alt="carrito">
             </a>
+            <?php if ($cantidadCarrito > 0) { ?>
+                <span class="contador-carrito"><?= $cantidadCarrito ?></span>
+            <?php } ?>
         </div>
 
         <div class="header-registro">
@@ -120,6 +132,10 @@
     </footer>
 <script src="/prestigio/js/carrusel.js"></script>
 <script src="/prestigio/js/ofertas.js"></script>
+
+<?php if (isset($_GET["controller"]) && $_GET["controller"] == "admin") { ?>
+    <script src="/prestigio/js/api.js?v9"></script>
+<?php } ?>
 
 </body>
 </html>

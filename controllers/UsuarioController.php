@@ -11,8 +11,7 @@ class UsuarioController
     }
 
 
-public function validarLogin()
-{
+public function validarLogin(){
     $email = $_POST["email"];
     $password = $_POST["password"];
 
@@ -94,6 +93,67 @@ public function actualizarPerfil(){
 
     header("Location: index.php?controller=usuario&action=perfil");
     exit;
+}
+
+// destruir la sesion y volver a home
+public function cerrarSesion(){
+    session_destroy();
+    header("Location: index.php?controller=producto&action=home");
+    exit;
+}
+
+public function api(){
+    header("Content-Type: application/json; charset=utf-8");
+    $datos = json_decode(file_get_contents("php://input"), true);
+
+    $email = $datos["email"];
+    $password = $datos["password"];
+
+    $usuario = UsuarioDAO::login($email);
+
+    if ($usuario && $password == $usuario->password) {
+
+        session_regenerate_id(true);
+
+        $_SESSION["usuario"] = $usuario;
+
+        echo json_encode([
+            "mensaje" => "Login correcto",
+            "rol" => $usuario->rol
+        ]);
+
+    } else {
+
+        echo json_encode([
+            "mensaje" => "Email o contraseña incorrectos"
+        ]);
+
+    }
+}
+public function apiAdmin(){
+    header("Content-Type: application/json; charset=utf-8");
+
+    // Comprobar que sea administrador
+    if (!isset($_SESSION["usuario"]) || $_SESSION["usuario"]->rol != "admin") {
+        echo json_encode(["mensaje" => "No autorizado"]);
+        return;
+    }
+
+    // CONSULTAR PEDIDOS DE UN USUARIO
+    if (isset($_GET["id"])) {
+
+        $pedidos = UsuarioDAO::obtenerPedidos($_GET["id"]);
+
+        echo json_encode($pedidos);
+
+    } else {
+
+        // CONSULTAR TODOS LOS USUARIOS
+        $usuarios = UsuarioDAO::listarUsuarios();
+
+        echo json_encode($usuarios);
+
+    }
 }
 }
 

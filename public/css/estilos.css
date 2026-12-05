@@ -125,6 +125,25 @@ main {
     object-fit: contain;
 }
 
+.header-carrito {
+    position: relative;
+}
+
+.contador-carrito {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #917300;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 
 
 /* HEDER DE LA CARTA */
@@ -485,21 +504,7 @@ margin-bottom: 20px;
     font-variation-settings: "wdth" 4, "wght" 787;
 }
 
-.texto-portada a {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 20px;
-    background-color: white;
-    color: black;
-    text-decoration: none;
-    font-size: 14px;
-    font-variation-settings: "wdth" 34, "wght" 608;
-}
 
-.texto-portada img {
-    width: 18px;
-}
 
 .seleccion-chef {
     padding: 50px 6%;
@@ -517,19 +522,68 @@ margin-bottom: 20px;
     font-variation-settings: "wdth" 66;
 }
 
-.texto-chef h3 {
-    display: flex;
+
+
+/* BOTONES HOME */
+
+.boton-home {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    font-size: 12px;
-    margin: 0;
-    padding-bottom: 20px;
-    border-bottom: 2px solid black;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 20px;
+    font-family: 'Lambotype', sans-serif;
+    font-size: 14px;
+    font-variation-settings: "wdth" 34, "wght" 608;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-.texto-chef h3 img {
+.boton-home img {
     width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+/* COLORES */
+
+.boton-blanco {
+    background-color: white;
+    color: black;
+}
+
+.boton-dorado {
+    background-color: #FFC000;
+    color: black;
+}
+
+.boton-negro {
+    background-color: #202020;
+    color: white;
+}
+
+.boton-transparente {
+    background-color: transparent;
+    color: white;
+    border: 1px solid #999;
+}
+#explorarMenu {
+    background-color: #917300;
+    color: white;
+}
+
+#explorarMenu img {
+    filter: brightness(0) invert(1);
+}
+
+/* EFECTO HOVER */
+
+.boton-home:hover {
+    background-color: #555;
+    color: white;
+    border-color: #555;
 }
 
 
@@ -672,6 +726,8 @@ margin-bottom: 20px;
     object-fit: cover;
     display: block;
     margin: 0 auto;
+    border: solid 3px #494949;
+
 }
 
 .detalle-producto h2 {
@@ -854,18 +910,6 @@ margin-bottom: 20px;
     gap: 20px;
 }
 
-.botones-carrusel a {
-    padding: 12px 20px;
-    text-decoration: none;
-    color: black;
-    font-weight: bold;
-    border-bottom: 2px solid #999;
-}
-
-#explorarMenu {
-    background-color: #917300;
-    color: white;
-}
 
 .textoInformacion{
         font-family: "Lambotype";
@@ -903,19 +947,6 @@ margin-bottom: 20px;
     
 }
 
-.texto-ubicacion a {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 20px;
-    background-color: white;
-    color: black;
-    text-decoration: none;
-    font-size: 14px;
-    font-variation-settings: "wdth" 34, "wght" 608;}
-.texto-ubicacion img {
-    width: 18px;
-}
 
 
 /* OFERTAS HOME */
@@ -1004,25 +1035,6 @@ margin-bottom: 20px;
     gap: 25px;
 }
 
-.botones-oferta a {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 15px 22px;
-    background-color: #FFC000;
-    color: black;
-    text-decoration: none;
-}
-
-.botones-oferta a img {
-    width: 20px;
-}
-
-.botones-oferta .boton-carta {
-    background: transparent;
-    border: 1px solid #999;
-    color: white;
-}
 
 
 
@@ -1032,6 +1044,22 @@ margin-bottom: 20px;
 
 .ofertas-home.oferta-3x2 {
     background-image: url('../img/oferta-3x2.webp');
+}
+.enlace-chef {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 12px;
+    margin: 0;
+    padding-bottom: 20px;
+    border-bottom: 2px solid black;
+    color: black;
+    text-decoration: none;
+    font-family: 'Lambotype', sans-serif;
+}
+
+.enlace-chef img {
+    width: 18px;
 }
 
 /* PANEL DE ADMINISTRACIÓN */
@@ -1101,6 +1129,12 @@ margin-bottom: 20px;
     color: black;
 }
 
+.boton-home img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
 /* TABLA */
 
 .panel-admin table {
@@ -1159,4 +1193,41 @@ margin-bottom: 20px;
 
 .pedido strong {
     color: #917300;
+}
+
+.botones-carrusel a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.botones-carrusel a img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+}
+
+/* HISTORIAL DE PEDIDOS EN ADMIN */
+#pedidosUsuario {
+    display: block;
+    margin-top: 30px;
+    padding: 20px;
+    color: white;
+    background-color: #202020;
+}
+
+#pedidosUsuario h3 {
+    color: #FFC000;
+    margin-bottom: 20px;
+}
+
+#pedidosUsuario h4 {
+    color: white;
+}
+
+#pedidosUsuario p {
+    color: white;
 }
